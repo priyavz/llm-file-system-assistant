@@ -1,0 +1,16 @@
+JANE SMITH
+Java Backend Developer  |  jane.smith@email.com  |  Pune
+
+SUMMARY
+JVM engineer focused on high-throughput payment services. No Python production work.
+
+SKILLS
+Java, Spring Boot, Kafka, MySQL, Kubernetes
+
+EXPERIENCE
+Backend Engineer, PayOrbit (2021-present)
+- Built settlement services in Spring Boot
+- Owned Kafka consumer groups for transaction events
+
+EDUCATION
+B.E. Information Technology, COEP

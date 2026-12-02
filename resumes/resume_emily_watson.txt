@@ -1,0 +1,16 @@
+EMILY WATSON
+Product Manager  |  emily.watson@email.com  |  London
+
+SUMMARY
+B2B product manager. Comfortable with SQL dashboards; does not write Python.
+
+SKILLS
+Product strategy, user research, SQL, Amplitude, Jira
+
+EXPERIENCE
+Product Manager, Northbeam (2018-present)
+- Launched onboarding that cut time-to-value by 30%
+- Ran discovery interviews with 80 enterprise customers
+
+EDUCATION
+MBA, London Business School

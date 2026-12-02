@@ -1,0 +1,16 @@
+ROHAN PATEL
+Python Backend Developer  |  rohan.patel@email.com  |  Ahmedabad
+
+SUMMARY
+Early-career engineer with strong Python experience and internship at a SaaS startup.
+
+SKILLS
+Python, Flask, SQLAlchemy, pytest, Docker
+
+EXPERIENCE
+Software Engineer Intern, Stackly (2023-2024)
+- Implemented billing webhooks in Flask
+- Increased pytest coverage from 41% to 78%
+
+EDUCATION
+B.Tech Computer Engineering, Nirma University

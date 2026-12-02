@@ -1,0 +1,16 @@
+MICHAEL CHEN
+Frontend Engineer  |  michael.chen@email.com  |  Remote
+
+SUMMARY
+UI engineer specializing in React and design systems. Mentions JavaScript, not Python.
+
+SKILLS
+JavaScript, TypeScript, React, Next.js, CSS, Playwright
+
+EXPERIENCE
+Frontend Engineer, Pixelhouse (2020-present)
+- Led design-system adoption across 4 product squads
+- Improved Lighthouse performance scores from 62 to 94
+
+EDUCATION
+B.S. Computer Science, University of Washington
