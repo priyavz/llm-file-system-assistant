@@ -1,0 +1,9 @@
+# Board Financial Plan
+## Policy details
+The acquisition reserve is $9.1 million.
+## Administration
+Maintained by finance.
+
+| Status | Owner |
+| --- | --- |
+| Active | finance |

@@ -1,0 +1,9 @@
+# Git Guide
+## Policy details
+Merges require two approvals.
+## Administration
+Maintained by engineering.
+
+| Status | Owner |
+| --- | --- |
+| Active | engineering |

@@ -1,0 +1,393 @@
+{
+  "hr/travel_policy.md": {
+    "doc_id": "hr_travel_policy",
+    "title": "Travel and Expense Policy",
+    "department": "hr",
+    "allowed_roles": [
+      "employee",
+      "finance",
+      "executive"
+    ],
+    "sensitivity": "internal"
+  },
+  "hr/holiday.docx": {
+    "doc_id": "hr_holiday",
+    "title": "Holiday Policy",
+    "department": "hr",
+    "allowed_roles": [
+      "intern",
+      "employee",
+      "finance",
+      "executive"
+    ],
+    "sensitivity": "public_internal"
+  },
+  "hr/leave.pdf": {
+    "doc_id": "hr_leave",
+    "title": "Leave Policy",
+    "department": "hr",
+    "allowed_roles": [
+      "employee",
+      "finance",
+      "executive"
+    ],
+    "sensitivity": "internal"
+  },
+  "hr/onboarding.txt": {
+    "doc_id": "hr_onboarding",
+    "title": "Onboarding Guide",
+    "department": "hr",
+    "allowed_roles": [
+      "intern",
+      "employee",
+      "finance",
+      "executive"
+    ],
+    "sensitivity": "public_internal"
+  },
+  "hr/learning.md": {
+    "doc_id": "hr_learning",
+    "title": "Learning Policy",
+    "department": "hr",
+    "allowed_roles": [
+      "employee",
+      "finance",
+      "executive"
+    ],
+    "sensitivity": "internal"
+  },
+  "hr/remote.docx": {
+    "doc_id": "hr_remote",
+    "title": "Remote Work",
+    "department": "hr",
+    "allowed_roles": [
+      "employee",
+      "finance",
+      "executive"
+    ],
+    "sensitivity": "internal"
+  },
+  "hr/benefits.pdf": {
+    "doc_id": "hr_benefits",
+    "title": "Benefits Guide",
+    "department": "hr",
+    "allowed_roles": [
+      "employee",
+      "finance",
+      "executive"
+    ],
+    "sensitivity": "internal"
+  },
+  "hr/payroll.txt": {
+    "doc_id": "hr_payroll",
+    "title": "Payroll Schedule",
+    "department": "hr",
+    "allowed_roles": [
+      "employee",
+      "finance",
+      "executive"
+    ],
+    "sensitivity": "internal"
+  },
+  "hr/conduct.md": {
+    "doc_id": "hr_conduct",
+    "title": "Code of Conduct",
+    "department": "hr",
+    "allowed_roles": [
+      "intern",
+      "employee",
+      "finance",
+      "executive"
+    ],
+    "sensitivity": "public_internal"
+  },
+  "finance/q3_report.docx": {
+    "doc_id": "finance_q3_report",
+    "title": "Q3 Financial Report",
+    "department": "finance",
+    "allowed_roles": [
+      "finance",
+      "executive"
+    ],
+    "sensitivity": "confidential"
+  },
+  "finance/budget.pdf": {
+    "doc_id": "finance_budget",
+    "title": "Annual Budget",
+    "department": "finance",
+    "allowed_roles": [
+      "finance",
+      "executive"
+    ],
+    "sensitivity": "confidential"
+  },
+  "finance/forecast.txt": {
+    "doc_id": "finance_forecast",
+    "title": "Cash Forecast",
+    "department": "finance",
+    "allowed_roles": [
+      "finance",
+      "executive"
+    ],
+    "sensitivity": "confidential"
+  },
+  "finance/invoice.md": {
+    "doc_id": "finance_invoice",
+    "title": "Invoice Policy",
+    "department": "finance",
+    "allowed_roles": [
+      "employee",
+      "finance",
+      "executive"
+    ],
+    "sensitivity": "internal"
+  },
+  "finance/audit.docx": {
+    "doc_id": "finance_audit",
+    "title": "Audit Schedule",
+    "department": "finance",
+    "allowed_roles": [
+      "finance",
+      "executive"
+    ],
+    "sensitivity": "confidential"
+  },
+  "finance/margin.pdf": {
+    "doc_id": "finance_margin",
+    "title": "Margin Report",
+    "department": "finance",
+    "allowed_roles": [
+      "finance",
+      "executive"
+    ],
+    "sensitivity": "confidential"
+  },
+  "finance/board.txt": {
+    "doc_id": "finance_board",
+    "title": "Board Financial Plan",
+    "department": "finance",
+    "allowed_roles": [
+      "executive"
+    ],
+    "sensitivity": "restricted"
+  },
+  "finance/tax.md": {
+    "doc_id": "finance_tax",
+    "title": "Tax Calendar",
+    "department": "finance",
+    "allowed_roles": [
+      "finance",
+      "executive"
+    ],
+    "sensitivity": "confidential"
+  },
+  "finance/procurement.docx": {
+    "doc_id": "finance_procurement",
+    "title": "Procurement Policy",
+    "department": "finance",
+    "allowed_roles": [
+      "employee",
+      "finance",
+      "executive"
+    ],
+    "sensitivity": "internal"
+  },
+  "engineering/deploy.pdf": {
+    "doc_id": "engineering_deploy",
+    "title": "Deployment Policy",
+    "department": "engineering",
+    "allowed_roles": [
+      "employee",
+      "finance",
+      "executive"
+    ],
+    "sensitivity": "internal"
+  },
+  "engineering/backup.txt": {
+    "doc_id": "engineering_backup",
+    "title": "Backup Runbook",
+    "department": "engineering",
+    "allowed_roles": [
+      "employee",
+      "finance",
+      "executive"
+    ],
+    "sensitivity": "internal"
+  },
+  "engineering/incident.md": {
+    "doc_id": "engineering_incident",
+    "title": "Incident Guide",
+    "department": "engineering",
+    "allowed_roles": [
+      "employee",
+      "finance",
+      "executive"
+    ],
+    "sensitivity": "internal"
+  },
+  "engineering/api.docx": {
+    "doc_id": "engineering_api",
+    "title": "API Standards",
+    "department": "engineering",
+    "allowed_roles": [
+      "employee",
+      "finance",
+      "executive"
+    ],
+    "sensitivity": "internal"
+  },
+  "engineering/access.pdf": {
+    "doc_id": "engineering_access",
+    "title": "Access Guide",
+    "department": "engineering",
+    "allowed_roles": [
+      "employee",
+      "finance",
+      "executive"
+    ],
+    "sensitivity": "internal"
+  },
+  "engineering/git.txt": {
+    "doc_id": "engineering_git",
+    "title": "Git Guide",
+    "department": "engineering",
+    "allowed_roles": [
+      "intern",
+      "employee",
+      "finance",
+      "executive"
+    ],
+    "sensitivity": "public_internal"
+  },
+  "engineering/slo.md": {
+    "doc_id": "engineering_slo",
+    "title": "Service Objectives",
+    "department": "engineering",
+    "allowed_roles": [
+      "employee",
+      "finance",
+      "executive"
+    ],
+    "sensitivity": "internal"
+  },
+  "engineering/logs.docx": {
+    "doc_id": "engineering_logs",
+    "title": "Logging Policy",
+    "department": "engineering",
+    "allowed_roles": [
+      "employee",
+      "finance",
+      "executive"
+    ],
+    "sensitivity": "internal"
+  },
+  "engineering/intern.pdf": {
+    "doc_id": "engineering_intern",
+    "title": "Intern Setup",
+    "department": "engineering",
+    "allowed_roles": [
+      "intern",
+      "employee",
+      "finance",
+      "executive"
+    ],
+    "sensitivity": "public_internal"
+  },
+  "legal/nda.txt": {
+    "doc_id": "legal_nda",
+    "title": "NDA Policy",
+    "department": "legal",
+    "allowed_roles": [
+      "employee",
+      "finance",
+      "executive"
+    ],
+    "sensitivity": "internal"
+  },
+  "legal/privacy.md": {
+    "doc_id": "legal_privacy",
+    "title": "Privacy Policy",
+    "department": "legal",
+    "allowed_roles": [
+      "intern",
+      "employee",
+      "finance",
+      "executive"
+    ],
+    "sensitivity": "public_internal"
+  },
+  "legal/retention.docx": {
+    "doc_id": "legal_retention",
+    "title": "Records Policy",
+    "department": "legal",
+    "allowed_roles": [
+      "employee",
+      "finance",
+      "executive"
+    ],
+    "sensitivity": "internal"
+  },
+  "legal/litigation.pdf": {
+    "doc_id": "legal_litigation",
+    "title": "Litigation Brief",
+    "department": "legal",
+    "allowed_roles": [
+      "executive"
+    ],
+    "sensitivity": "restricted"
+  },
+  "legal/vendor.txt": {
+    "doc_id": "legal_vendor",
+    "title": "Vendor Policy",
+    "department": "legal",
+    "allowed_roles": [
+      "employee",
+      "finance",
+      "executive"
+    ],
+    "sensitivity": "internal"
+  },
+  "legal/training.md": {
+    "doc_id": "legal_training",
+    "title": "Compliance Training",
+    "department": "legal",
+    "allowed_roles": [
+      "intern",
+      "employee",
+      "finance",
+      "executive"
+    ],
+    "sensitivity": "public_internal"
+  },
+  "legal/export.docx": {
+    "doc_id": "legal_export",
+    "title": "Export Policy",
+    "department": "legal",
+    "allowed_roles": [
+      "employee",
+      "finance",
+      "executive"
+    ],
+    "sensitivity": "internal"
+  },
+  "legal/signature.pdf": {
+    "doc_id": "legal_signature",
+    "title": "Signature Policy",
+    "department": "legal",
+    "allowed_roles": [
+      "employee",
+      "finance",
+      "executive"
+    ],
+    "sensitivity": "internal"
+  },
+  "legal/hold.txt": {
+    "doc_id": "legal_hold",
+    "title": "Legal Hold",
+    "department": "legal",
+    "allowed_roles": [
+      "executive"
+    ],
+    "sensitivity": "restricted"
+  }
+}

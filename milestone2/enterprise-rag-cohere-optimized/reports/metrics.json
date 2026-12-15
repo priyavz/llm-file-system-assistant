@@ -1,0 +1,20 @@
+{
+  "recall_at_5": 0.9722222222222222,
+  "mrr": 0.9722222222222222,
+  "permission_leak_rate": 0,
+  "cases": 49,
+  "failures": [
+    {
+      "question": "What is the daily meal limit when travelling?",
+      "role": "employee",
+      "answer": "I don't have enough information to answer that.",
+      "leak": false
+    }
+  ],
+  "answer_correctness": 0.9795918367346939,
+  "citation_accuracy": 0.9722222222222222,
+  "faithfulness": 0.9722222222222222,
+  "refusal_accuracy": 1,
+  "p50_ms": 2341.791040962562,
+  "p95_ms": 8882.26362508721
+}
