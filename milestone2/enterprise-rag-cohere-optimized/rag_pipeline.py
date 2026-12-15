@@ -123,11 +123,19 @@ class Pipeline:
         t['pre_rerank_candidates']=result.copy()
         # Conservative heuristic: skip only when both retrievers agree on first place.
         use_rerank=bool(result) and (rerank is True or rerank=='always' or (rerank=='adaptive' and not (sem and kw and sem[0]==kw[0]==result[0]['chunk_id'])))
-        t['rerank_used']=use_rerank
+        t['rerank_attempted']=use_rerank; t['rerank_used']=False; t['rerank_fallback']=False
         if use_rerank:
-            from cohere_client import call
-            response=call('rerank',model=os.getenv('COHERE_RERANK_MODEL','rerank-v3.5'),query=q,documents=[r['text'] for r in result],top_n=min(k,len(result)))
-            result=[dict(result[x.index],rerank_score=x.relevance_score) for x in response.results]
+            from cohere_client import call, transient_error
+            try:
+                response=call('rerank',model=os.getenv('COHERE_RERANK_MODEL','rerank-v3.5'),query=q,documents=[r['text'] for r in result],top_n=min(k,len(result)))
+            except Exception as exc:
+                if not transient_error(exc): raise
+                t['rerank_fallback']=True
+                t['rerank_error']=type(exc).__name__
+            else:
+                result=[dict(result[x.index],rerank_score=x.relevance_score) for x in response.results]
+                t['rerank_used']=True
+        if not all(r.get(f'allow_{role}') is True for r in result): raise PermissionError("Invalid final ACL result")
         t['rerank_ms']=(time.perf_counter()-start)*1000; t['candidates']=result
         return result[:k]
 if __name__=='__main__':

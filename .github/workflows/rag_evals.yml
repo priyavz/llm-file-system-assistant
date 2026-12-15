@@ -57,5 +57,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: rag-evaluation-metrics
-          path: milestone2/enterprise-rag-cohere-optimized/reports/ci_metrics.json
+          path: |
+            milestone2/enterprise-rag-cohere-optimized/reports/ci_metrics.json
+            milestone2/enterprise-rag-cohere-optimized/reports/ci_metrics.json.checkpoint
           if-no-files-found: warn

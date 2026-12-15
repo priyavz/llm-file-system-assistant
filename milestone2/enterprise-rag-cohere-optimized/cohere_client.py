@@ -9,6 +9,10 @@ _lock=threading.Lock(); _calls=deque()
 def client():
     import cohere
     return cohere.ClientV2(api_key=os.environ['COHERE_API_KEY'],timeout=float(os.getenv('COHERE_TIMEOUT','8')))
+def transient_error(exc):
+    import httpx
+    return isinstance(exc, (httpx.TimeoutException, httpx.NetworkError)) or getattr(exc, 'status_code', None) in (429,500,502,503,504)
+
 def call(operation,**kwargs):
     limit=int(os.getenv('COHERE_CALLS_PER_MINUTE','18'))
     if limit<1: raise ValueError('Invalid rate limit')
@@ -25,7 +29,7 @@ def call(operation,**kwargs):
             return getattr(client(),operation)(**kwargs)
         except Exception as exc:
             status=getattr(exc,'status_code',None) or type(exc).__name__
-            retry=status in (429,500,502,503,504) or 'timeout' in str(status).lower()
+            retry=transient_error(exc)
             if not retry or attempt==2: raise
         finally:
             events=telemetry.get()
