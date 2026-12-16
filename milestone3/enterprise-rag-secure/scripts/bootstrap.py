@@ -36,9 +36,14 @@ def ready(http, url, codes):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--unseal-only", action="store_true")
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--unseal-only", action="store_true")
+    mode.add_argument("--policy-only", action="store_true",
+                      help="Update and verify the existing Keycloak policy client; keep Vault tokens and provider key")
     p.add_argument("--test-provider", action="store_true", help="CI only: store a fake provider key")
     args = p.parse_args()
+    if args.policy_only and not (MATERIAL / "app.token").is_file():
+        raise RuntimeError("--policy-only requires a completed bootstrap")
     with httpx.Client(verify=str(CA), trust_env=False, timeout=15) as h:
         ready(h, VAULT + "/v1/sys/health", {200, 501, 503})
         state = expect(h.get(VAULT + "/v1/sys/init"))
@@ -82,6 +87,16 @@ def main():
                 "directAccessGrantsEnabled": False, "implicitFlowEnabled": False, "fullScopeAllowed": True,
             }), (201,))
             service = client_id(POLICY_CLIENT)
+        # Keycloak 26.8+ requires the built-in Admin API audience+scope
+        # for custom clients accessing the Admin REST API. This is not an
+        # admin role or permission grant. It is attached only to rag-policy.
+        scopes = expect(h.get(ADMIN + "/client-scopes", headers=ah))
+        admin_scope = [x["id"] for x in scopes if x.get("name") == "kc-admin-api"]
+        if len(admin_scope) != 1:
+            raise RuntimeError("Required kc-admin-api client scope not found")
+        assigned = expect(h.get(ADMIN + f"/clients/{service}/default-client-scopes", headers=ah))
+        if admin_scope[0] not in {x["id"] for x in assigned}:
+            expect(h.put(ADMIN + f"/clients/{service}/default-client-scopes/{admin_scope[0]}", headers=ah))
         service_user = expect(h.get(ADMIN + f"/clients/{service}/service-account-user", headers=ah))["id"]
         management = client_id("realm-management")
         roles = [expect(h.get(ADMIN + f"/clients/{management}/roles/{r}", headers=ah))
@@ -90,10 +105,28 @@ def main():
                       headers=ah, json=roles))
         secret = expect(h.get(ADMIN + f"/clients/{service}/client-secret", headers=ah))["value"]
 
+        # Fail fast if the exact runtime service credentials cannot perform
+        # either read. No root/admin fallback in the application.
+        policy_access = expect(h.post(KC + "/realms/enterprise-rag-secure/protocol/openid-connect/token",
+            data={"grant_type": "client_credentials", "client_id": POLICY_CLIENT,
+                  "client_secret": secret}))["access_token"]
+        ph = {"Authorization": "Bearer " + policy_access}
+        for label, path in (
+            ("user status", f"/users/{service_user}"),
+            ("effective roles", f"/users/{service_user}/role-mappings/clients/{resource}/composite"),
+        ):
+            response = h.get(ADMIN + path, headers=ph)
+            if response.status_code != 200:
+                raise RuntimeError(f"Policy client {label} preflight HTTP {response.status_code}")
+        print("Policy client authorized for live user status and effective role reads.")
+
         def put(path, data):
             expect(h.post(VAULT + "/v1/rag/data/" + path, headers=vh, json={"data": data}))
 
         put("policy", {"client_secret": secret, "resource_id": resource})
+        if args.policy_only:
+            print("Policy client updated; existing Cohere key, Transit KEKs and Vault tokens unchanged.")
+            return
         if "transit/" not in expect(h.get(VAULT + "/v1/sys/mounts", headers=vh))["data"]:
             expect(h.post(VAULT + "/v1/sys/mounts/transit", headers=vh, json={"type": "transit"}))
         for tenant in TENANTS:

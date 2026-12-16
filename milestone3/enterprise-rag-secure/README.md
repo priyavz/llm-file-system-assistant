@@ -54,7 +54,7 @@ docker compose --env-file material/bootstrap.env up -d
 python scripts/bootstrap.py
 ```
 
-Bootstrap prompts for your existing Cohere key without echoing it. It initializes/unseals local Vault, imports/provisions policy, creates non-exportable keys, and issues token files valid for up to 24 hours. No OpenAI key is used. After a restart use `python scripts/bootstrap.py --unseal-only`; after tokens expire rerun full bootstrap and restart the API. Never delete existing material or volumes to fix startup.
+Bootstrap prompts for your existing Cohere key without echoing it. Keycloak 26.8 requires the built-in `kc-admin-api` audience scope on custom clients accessing the Admin REST API; bootstrap assigns it to the read-only policy client and verifies both live lookup operations. On an already provisioned installation, `python scripts/bootstrap.py --policy-only` repairs the policy-client configuration without replacing the Cohere key or runtime/ingestion tokens. It initializes/unseals local Vault, imports/provisions policy, creates non-exportable keys, and issues token files valid for up to 24 hours. No OpenAI key is used. After a restart use `python scripts/bootstrap.py --unseal-only`; after tokens expire rerun full bootstrap and restart the API. Never delete existing material or volumes to fix startup.
 
 `material/ca.crt` is the local development CA. Verify the fingerprint from your own generated file (`openssl x509 -in material/ca.crt -noout -fingerprint -sha256`), then import *only that certificate* to a local browser/OS trust store if you choose to use browser Swagger. Do not install or share the private key. Remove this local CA from trust when done. Do not disable certificate checks.
 
