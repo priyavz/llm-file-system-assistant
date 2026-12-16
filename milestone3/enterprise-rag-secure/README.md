@@ -101,6 +101,19 @@ python scripts/show_trace.py hanya-ai tr_REPLACE_WITH_ACTUAL_TRACE_ID
 
 Rotation is intentionally an offline operator procedure, not a simulated 200M-record live migration. The full DEK/ciphertext re-encryption workflow is a separate future experiment. The local root token is for operator bootstrap, trace inspection and rotation, not runtime service requests.
 
+### Recover interrupted first PostgreSQL initialization (Mac)
+
+If the database init log stops at `01-keycloak.sh: /bin/bash: bad interpreter: Permission denied`, the host bind mount could not be executed. The startup wrapper now copies it into the container with non-executable mode so PostgreSQL sources it. An interrupted init can leave PGDATA initialized before the Keycloak role/database are created. Keep the existing volumes and local certificates. Start only PostgreSQL, then explicitly run the idempotent init script:
+
+```sh
+docker compose --env-file material/bootstrap.env up -d --no-deps --force-recreate postgres
+docker compose --env-file material/bootstrap.env exec -T --user postgres postgres bash -ec 'for i in {1..30}; do pg_isready -q -U postgres -d postgres && break; sleep 1; done; pg_isready -q -U postgres -d postgres; bash /run/security/init-keycloak.sh'
+docker compose --env-file material/bootstrap.env up -d
+docker compose --env-file material/bootstrap.env ps
+```
+
+The recovery script only creates missing Keycloak database objects. It neither drops data nor changes existing credentials. A verified TLS login now drives PostgreSQL health status.
+
 ## Tests and evaluation
 
 ```sh

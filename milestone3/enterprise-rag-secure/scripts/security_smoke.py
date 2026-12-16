@@ -32,7 +32,11 @@ def check(response, allowed=(200,), phase="HTTP"):
     if response.status_code not in allowed:
         detail = ""
         try:
-            error = response.json().get("error", "")
+            data = response.json()
+            error = data.get("error", "")
+            if data.get("detail") in ("Identity service unavailable", "Authorization service unavailable",
+                                      "Answer service unavailable", "Record service unavailable"):
+                detail = " API diagnostic=" + data["detail"]
             if error in {"invalid_request", "invalid_client", "invalid_grant", "invalid_scope",
                          "unauthorized_client", "access_denied", "server_error", "temporarily_unavailable"}:
                 detail = " OAuth error=" + error
@@ -101,6 +105,8 @@ def login(username, password):
 
 
 def main():
+    import logging
+    logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(name)s: %(message)s")
     from cryptography.exceptions import InvalidTag
     from secure_rag.config import TENANTS, ROLES
     from secure_rag.engine import load_engine
@@ -189,11 +195,11 @@ def main():
                     mapping = check(admin.get(ADMIN+f"/clients/{resource}/roles/hanya-ai--{role}")).json()
                     check(admin.post(mapping_url,json=[mapping]),(204,))
                     headers={"Authorization":"Bearer "+login(username,password)}
-                    me = check(api.get("/api/v1/me",headers=headers)).json()
+                    me = check(api.get("/api/v1/me",headers=headers),phase="authenticated /me").json()
                     require(me=={"subject":sub,"memberships":{"hanya-ai":role}}, "Live role mismatch")
                     url="/api/v1/tenants/hanya-ai/ask"
                     question={"question":"What was Q3 revenue?"}
-                    answer=check(api.post(url,headers=headers,json=question)).json()["answer"]
+                    answer=check(api.post(url,headers=headers,json=question),phase="authorized /ask").json()["answer"]
                     require(("$24.8 million" in answer)==(role=="finance"),"Permission leak or missing allowed answer")
                     check(api.post(url.replace("hanya-ai","demo-company"),headers=headers,json=question),(403,))
                     check(api.post(url,headers=headers,json={**question,"user_role":"finance"}),(422,))

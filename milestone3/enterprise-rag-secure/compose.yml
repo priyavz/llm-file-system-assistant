@@ -13,9 +13,11 @@ services:
       - ./postgres/start-postgres.sh:/run/security/start-postgres.sh:ro
       - ./postgres/pg_hba.conf:/run/security/pg_hba.conf:ro
       - ./material/kc-db-password:/run/security/kc-db-password:ro
-      - ./postgres/init-keycloak.sh:/docker-entrypoint-initdb.d/01-keycloak.sh:ro
+      - ./postgres/init-keycloak.sh:/run/security/init-keycloak.sh:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -h postgres -U keycloak -d keycloak"]
+      test:
+        - CMD-SHELL
+        - 'PGPASSWORD="$$(cat /run/security/kc-db-password)" PGSSLMODE=verify-full PGSSLROOTCERT=/run/security/ca.crt psql -h postgres -U keycloak -d keycloak -Atc "SELECT 1" >/dev/null'
       interval: 5s
       timeout: 5s
       retries: 30

@@ -1,9 +1,13 @@
 """Authenticate signed Keycloak tokens; obtain live memberships separately."""
+import logging
 import ssl
 import uuid
 import jwt
 import httpx
 from .config import ADMIN, ISSUER, AUDIENCE, BROWSER, POLICY_CLIENT, CA, TENANTS, ROLES
+
+
+log = logging.getLogger(__name__)
 
 
 class InvalidIdentity(Exception):
@@ -44,6 +48,7 @@ class TokenVerifier:
                 raise InvalidIdentity()
             return d["sub"]
         except jwt.PyJWKClientConnectionError:
+            log.warning("identity_lookup_failed stage=jwks_connection")
             raise Unavailable() from None
         except (jwt.PyJWTError, ValueError, TypeError, AttributeError, OverflowError):
             raise InvalidIdentity() from None
@@ -58,14 +63,17 @@ class LivePolicy:
         self.http = http or httpx.Client(verify=str(CA), timeout=8, trust_env=False)
 
     def _roles(self, subject):
+        stage = "vault_policy"
         try:
             config = self.vault.get("policy")
+            stage = "service_token"
             response = self.http.post(ISSUER + "/protocol/openid-connect/token", data={
                 "grant_type": "client_credentials", "client_id": POLICY_CLIENT,
                 "client_secret": config["client_secret"],
             })
             response.raise_for_status()
             headers = {"Authorization": "Bearer " + response.json()["access_token"]}
+            stage = "account_status"
             user = self.http.get(ADMIN + "/users/" + subject, headers=headers)
             if user.status_code == 404:
                 raise Denied()
@@ -73,6 +81,7 @@ class LivePolicy:
             if user.json().get("enabled") is not True:
                 raise Denied()
             # Resolve stable resource UUID from trusted provisioning, not from request.
+            stage = "effective_roles"
             result = self.http.get(ADMIN + "/users/" + subject + "/role-mappings/clients/"
                                    + str(uuid.UUID(config["resource_id"])) + "/composite", headers=headers)
             result.raise_for_status()
@@ -85,7 +94,12 @@ class LivePolicy:
             return memberships, names
         except Denied:
             raise
-        except Exception:
+        except Exception as exc:
+            status = exc.response.status_code if isinstance(exc, httpx.HTTPStatusError) else "-"
+            # Fixed stage/type/status only. Never log token, URL, response body,
+            # service client secret, subject ID or PII.
+            log.warning("authorization_lookup_failed stage=%s type=%s http_status=%s",
+                        stage, type(exc).__name__, status)
             raise Unavailable() from None
 
     def memberships(self, subject):
