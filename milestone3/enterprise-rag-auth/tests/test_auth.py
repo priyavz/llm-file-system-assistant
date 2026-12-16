@@ -216,6 +216,7 @@ class AuthenticationTests(unittest.TestCase):
         self.assertFalse(browser["implicitFlowEnabled"])
         self.assertEqual(browser["attributes"]["pkce.code.challenge.method"], "S256")
         self.assertEqual(browser["redirectUris"], ["http://localhost:8000/docs/oauth2-redirect"])
+        self.assertIn("basic", browser["defaultClientScopes"])
         self.assertFalse(realm["registrationAllowed"])
         self.assertEqual(realm["accessTokenLifespan"], 300)
         self.assertEqual({r["name"] for r in realm["roles"]["client"]["rag-api"]},

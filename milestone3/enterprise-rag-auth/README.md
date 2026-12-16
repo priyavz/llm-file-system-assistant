@@ -78,7 +78,7 @@ If not ready, wait and inspect `docker compose ps` and local Keycloak logs priva
 2. Switch from the master realm to **enterprise-rag**. Under Clients, verify rag-api has the four client roles and rag-browser is the PKCE browser client.
 3. In **Users**, create two synthetic users, for example `priya-finance` and `rahul-intern`. Set first name, last name, a fictional email (example.invalid), and email verified for this local synthetic demo; username must be unique. Set individually chosen passwords in **Credentials** and disable temporary passwords if you do not want a first-login password reset.
 4. For each user, open **Role mapping → Assign role**, select client roles, find the rag-api client's roles and assign **exactly one**: finance for Priya; intern for Rahul. Do not assign realm-management/admin roles or other RAG roles. No RAG role means 403; multiple RAG roles also mean 403 intentionally.
-5. Keycloak persists these mappings in PostgreSQL. The token issued after login contains Keycloak's signed resource_access.rag-api.roles, not a self-declared role from the HTTP request.
+5. Keycloak persists these mappings in PostgreSQL. The browser client retains the basic client scope so a real access token includes the required subject (sub) claim. The token issued after login contains Keycloak's signed resource_access.rag-api.roles, not a self-declared role from the HTTP request.
 
 This is user-to-role assignment. The existing V2.2 access_manifest.json remains the separate role-to-document authorization policy.
 

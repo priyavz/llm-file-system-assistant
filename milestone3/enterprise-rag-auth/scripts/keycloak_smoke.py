@@ -23,7 +23,7 @@ from fastapi.testclient import TestClient
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from rag_service.app import create_app
-from rag_service.auth import Settings
+from rag_service.auth import Settings, TokenVerifier, InvalidIdentity, PermissionDenied, IdentityUnavailable
 
 KC = "http://localhost:8080"
 ISSUER = KC + "/realms/enterprise-rag"
@@ -161,7 +161,9 @@ def main():
                 return dict(question=question, user_role=role, trace_id="tr_" + "a" * 32,
                             answer="Synthetic smoke result", citations=[], grounded=False)
 
-            with TestClient(create_app(Settings(), engine=fake_rag)) as api:
+            config = Settings()
+            verifier = TokenVerifier(config)
+            with TestClient(create_app(config, verifier, engine=fake_rag)) as api:
                 for role in ("intern", "finance"):
                     stage = f"provisioning disposable {role}"
                     username = "rag-smoke-" + secrets.token_hex(6)
@@ -179,6 +181,11 @@ def main():
                                      json=[mapping]), (204,))
                     stage = f"actual PKCE login as {role}"
                     access_token = login(username, password)
+                    try:
+                        verifier.verify(access_token)
+                    except (InvalidIdentity, PermissionDenied, IdentityUnavailable) as exc:
+                        # These exception classes contain only fixed verifier reason codes.
+                        raise RuntimeError(f"Verifier rejected token: {type(exc).__name__} {exc}") from None
                     headers = {"Authorization": "Bearer " + access_token}
                     identity = check(api.get("/api/v1/me", headers=headers)).json()
                     require(identity == {"subject": user_id, "role": role}, "Incorrect trusted identity")

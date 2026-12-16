@@ -66,13 +66,13 @@ class TokenVerifier:
 
     def verify(self, token: str) -> Identity:
         if not isinstance(token, str) or not token or len(token) > 16_384:
-            raise InvalidIdentity()
+            raise InvalidIdentity("invalid_token_format")
         try:
             header = jwt.get_unverified_header(token)
             # Reject algorithm confusion and tokens without an identifiable signing key
             # before any request to the identity service.
             if header.get("alg") != "RS256" or not isinstance(header.get("kid"), str) or not header["kid"]:
-                raise InvalidIdentity()
+                raise InvalidIdentity("unsupported_signing_header")
             key = self.jwks.get_signing_key_from_jwt(token).key
             claims = jwt.decode(
                 token, key, algorithms=["RS256"],
@@ -81,17 +81,20 @@ class TokenVerifier:
             )
         except PyJWKClientConnectionError:
             raise IdentityUnavailable() from None
-        except (PyJWTError, PyJWKClientError, TypeError, ValueError, OverflowError):
-            raise InvalidIdentity() from None
+        except (PyJWTError, PyJWKClientError, TypeError, ValueError, OverflowError) as exc:
+            claim = getattr(exc, "claim", None)
+            if claim in ("exp", "iat", "iss", "aud", "sub", "typ", "azp"):
+                raise InvalidIdentity("missing_" + claim) from None
+            raise InvalidIdentity(type(exc).__name__) from None
 
         # Keycloak access-token purpose and approved interactive client.
         # An ID token, refresh token or another client's token is not API authorization.
         if claims["typ"] != "Bearer" or claims["azp"] != self.config.browser_client:
-            raise InvalidIdentity()
+            raise InvalidIdentity("wrong_token_purpose_or_client")
         if (not isinstance(claims["sub"], str) or not claims["sub"].strip()
                 or type(claims["iat"]) is not int or type(claims["exp"]) is not int
                 or not 0 < claims["exp"] - claims["iat"] <= self.config.max_token_seconds):
-            raise InvalidIdentity()
+            raise InvalidIdentity("invalid_subject_or_lifetime")
 
         # Keycloak manages this role assignment. Only roles for THIS resource client
         # are considered; realm/admin roles and other clients' roles grant no RAG access.
@@ -100,5 +103,5 @@ class TokenVerifier:
         roles = resource.get("roles") if isinstance(resource, dict) else None
         # V2.2 accepts exactly one role; do not infer a hierarchy or union privileges.
         if not isinstance(roles, list) or len(roles) != 1 or not isinstance(roles[0], str) or roles[0] not in ROLES:
-            raise PermissionDenied()
+            raise PermissionDenied("missing_or_ambiguous_rag_role")
         return Identity(subject=claims["sub"], role=roles[0])
