@@ -8,7 +8,7 @@ def model_json(system,payload):
     r=call('chat',model=os.getenv('COHERE_CHAT_MODEL','command-a-03-2025'),messages=[{'role':'system','content':system},{'role':'user','content':json.dumps(payload)}],response_format={'type':'json_object'},temperature=0)
     return json.loads(''.join(part.text for part in r.message.content if part.type=='text'))
 
-def _ask(question,user_role,pipeline=None,rerank=False,generate=model_json,trace_dir=ROOT/'traces'):
+def _ask(question,user_role,pipeline=None,rerank=False,generate=model_json,trace_dir=ROOT/'traces',trace_writer=None):
     start=time.perf_counter(); tid='tr_'+uuid.uuid4().hex; from cohere_client import telemetry
     trace={'api_calls':telemetry.get(),'trace_id':tid,'question':question,'user_role':user_role}; out=dict(question=question,user_role=user_role,answer=REFUSAL,citations=[],grounded=False,trace_id=tid)
     p=pipeline or Pipeline(); rows=p.search(question,user_role,rerank=rerank,trace=trace); trace['retrieved']=rows
@@ -25,6 +25,9 @@ def _ask(question,user_role,pipeline=None,rerank=False,generate=model_json,trace
             flags=verdict.get('supported')
             if isinstance(flags,list) and len(flags)==len(claims) and all(x is True for x in flags): out.update(answer=' '.join(answers),citations=citations,grounded=True)
     trace['validation_ms']=(time.perf_counter()-t)*1000; trace['output']=out; trace['total_ms']=(time.perf_counter()-start)*1000
+    if trace_writer is not None:
+        trace_writer(trace)
+        return out
     trace_dir=Path(trace_dir); trace_dir.mkdir(mode=0o700,parents=True,exist_ok=True)
     fd=os.open(trace_dir/(tid+'.json'),os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
     with os.fdopen(fd,'w') as f: json.dump(trace,f,indent=2)

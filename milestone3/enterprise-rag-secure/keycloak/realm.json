@@ -1,0 +1,102 @@
+{
+  "realm": "enterprise-rag-secure",
+  "enabled": true,
+  "sslRequired": "all",
+  "registrationAllowed": false,
+  "resetPasswordAllowed": false,
+  "rememberMe": false,
+  "accessTokenLifespan": 300,
+  "ssoSessionIdleTimeout": 1800,
+  "ssoSessionMaxLifespan": 3600,
+  "bruteForceProtected": true,
+  "roles": {
+    "client": {
+      "rag-secure-api": [
+        {
+          "name": "hanya-ai--intern"
+        },
+        {
+          "name": "hanya-ai--employee"
+        },
+        {
+          "name": "hanya-ai--finance"
+        },
+        {
+          "name": "hanya-ai--executive"
+        },
+        {
+          "name": "demo-company--intern"
+        },
+        {
+          "name": "demo-company--employee"
+        },
+        {
+          "name": "demo-company--finance"
+        },
+        {
+          "name": "demo-company--executive"
+        },
+        {
+          "name": "hanya-ai--pii-read"
+        },
+        {
+          "name": "demo-company--pii-read"
+        }
+      ]
+    }
+  },
+  "clients": [
+    {
+      "clientId": "rag-secure-api",
+      "name": "RAG resource API",
+      "protocol": "openid-connect",
+      "enabled": true,
+      "bearerOnly": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "publicClient": false,
+      "fullScopeAllowed": false
+    },
+    {
+      "clientId": "rag-secure-browser",
+      "name": "RAG local Swagger login",
+      "protocol": "openid-connect",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "fullScopeAllowed": true,
+      "redirectUris": [
+        "https://localhost:8444/docs/oauth2-redirect"
+      ],
+      "webOrigins": [
+        "https://localhost:8444"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      },
+      "defaultClientScopes": [
+        "basic",
+        "profile",
+        "roles"
+      ],
+      "optionalClientScopes": [],
+      "protocolMappers": [
+        {
+          "name": "RAG access-token audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.client.audience": "rag-secure-api",
+            "id.token.claim": "false",
+            "access.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ]
+}
