@@ -36,6 +36,12 @@ jobs:
           docker compose up -d
       - name: Verify real Keycloak PKCE login and role assignment
         run: python scripts/keycloak_smoke.py
+      - name: Report Keycloak local-test diagnostic events
+        if: failure()
+        run: |
+          if [ -f .env ]; then
+            docker compose logs --no-color --tail=120 keycloak | grep -E 'WARN|ERROR' || true
+          fi
       - name: Stop disposable test services
         if: always()
         run: |

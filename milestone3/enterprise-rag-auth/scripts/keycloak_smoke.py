@@ -34,8 +34,24 @@ def require(condition, message):
         raise RuntimeError(message)
 
 
-def check(response, allowed=(200,)):
-    require(response.status_code in allowed, f"Unexpected HTTP status {response.status_code}")
+def check(response, allowed=(200,), phase="HTTP"):
+    if response.status_code not in allowed:
+        detail = ""
+        try:
+            error = response.json().get("error", "")
+            if error in {"invalid_request", "invalid_client", "invalid_grant", "invalid_scope",
+                         "unauthorized_client", "access_denied", "server_error", "temporarily_unavailable"}:
+                detail = " OAuth error=" + error
+        except (ValueError, AttributeError):
+            # Match known diagnostics only. Never copy raw login HTML or URLs.
+            for hint in ("Invalid parameter: redirect_uri", "Invalid parameter: code_challenge",
+                         "Invalid scopes", "HTTPS required", "Invalid client",
+                         "Client not allowed", "Invalid username or password",
+                         "We are sorry...", "Cookie not found", "Missing parameter"):
+                if hint.casefold() in response.text.casefold():
+                    detail = " login hint=" + hint
+                    break
+        raise RuntimeError(f"{phase}: HTTP {response.status_code}{detail}")
     return response
 
 
@@ -69,7 +85,7 @@ def login(username, password):
             "scope": "openid", "state": state, "code_challenge": challenge,
             "code_challenge_method": "S256",
         })
-        check(response)
+        check(response, phase="authorization request")
         form = LoginForm()
         form.feed(response.text)
         require(form.action, "Login form missing")
@@ -77,7 +93,7 @@ def login(username, password):
         require(urlparse(action).netloc == urlparse(KC).netloc and urlparse(action).scheme == "http",
                 "Unexpected login action origin")
         response = browser.post(action, data={**form.hidden, "username": username, "password": password})
-        check(response, (302, 303))
+        check(response, (302, 303), phase="login form submission")
         location = urljoin(action, response.headers["location"])
         parsed = urlparse(location)
         require(parsed._replace(query="", fragment="").geturl() == REDIRECT, "Unexpected redirect")
@@ -86,7 +102,7 @@ def login(username, password):
         result = check(browser.post(ISSUER + "/protocol/openid-connect/token", data={
             "grant_type": "authorization_code", "client_id": "rag-browser",
             "redirect_uri": REDIRECT, "code": query["code"][0], "code_verifier": verifier,
-        })).json()
+        }), phase="authorization code exchange").json()
         return result["access_token"]
 
 
