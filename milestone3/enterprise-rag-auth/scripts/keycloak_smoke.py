@@ -8,6 +8,8 @@ The RAG backend is a spy, so this test never calls Cohere.
 import base64
 import hashlib
 from html.parser import HTMLParser
+from http.cookiejar import CookieJar, DefaultCookiePolicy
+from urllib.request import Request
 import secrets
 import sys
 import time
@@ -75,6 +77,24 @@ class LoginForm(HTMLParser):
             self.active = False
 
 
+def localhost_cookie_header(cookie_jar, action):
+    """Emulate a browser's Secure-cookie localhost exception for THIS test origin.
+
+    HTTPX's Python cookie policy otherwise drops Keycloak's Secure login cookies
+    on loopback HTTP. Keep normal domain/path/expiry matching, never forward to
+    any other destination, and do not change the service's cookie/security policy.
+    """
+    parsed = urlparse(action)
+    require(parsed.scheme == "http" and parsed.netloc == urlparse(KC).netloc
+            and not parsed.username and not parsed.password, "Unexpected login action origin")
+    local_jar = CookieJar(policy=DefaultCookiePolicy(secure_protocols=("https", "wss", "http")))
+    for cookie in cookie_jar:
+        local_jar.set_cookie(cookie)
+    request = Request(action)
+    local_jar.add_cookie_header(request)
+    return request.get_header("Cookie", "")
+
+
 def login(username, password):
     verifier = secrets.token_urlsafe(48)
     challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).decode().rstrip("=")
@@ -92,7 +112,8 @@ def login(username, password):
         action = urljoin(str(response.url), form.action)
         require(urlparse(action).netloc == urlparse(KC).netloc and urlparse(action).scheme == "http",
                 "Unexpected login action origin")
-        response = browser.post(action, data={**form.hidden, "username": username, "password": password})
+        response = browser.post(action, data={**form.hidden, "username": username, "password": password},
+                                headers={"Cookie": localhost_cookie_header(browser.cookies.jar, action)})
         check(response, (302, 303), phase="login form submission")
         location = urljoin(action, response.headers["location"])
         parsed = urlparse(location)

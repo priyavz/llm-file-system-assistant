@@ -122,7 +122,7 @@ Run these without any Cohere key:
 python -m unittest discover -s tests -v
 ```
 
-The 29 offline security tests use real RSA-signed tokens and an in-process HTTP JWKS server. They verify missing, malformed and expired credentials, wrong issuer/audience/client, forged signatures, algorithm confusion, unknown keys, wrong token purpose, stale/future claims, no/multiple/unrecognized roles, role injection, protected trace route, backend/identity outages and verified role propagation. The RAG backend is an injected spy; this is not a live LLM or retrieval benchmark.
+The 31 offline security tests use real RSA-signed tokens and an in-process HTTP JWKS server. They verify missing, malformed and expired credentials, wrong issuer/audience/client, forged signatures, algorithm confusion, unknown keys, wrong token purpose, stale/future claims, no/multiple/unrecognized roles, role injection, protected trace route, backend/identity outages and verified role propagation. The RAG backend is an injected spy; this is not a live LLM or retrieval benchmark.
 
 With the local Docker Keycloak instance ready and the generated .env available:
 
@@ -130,7 +130,7 @@ With the local Docker Keycloak instance ready and the generated .env available:
 python scripts/keycloak_smoke.py
 ```
 
-This integration test creates two randomly named disposable synthetic accounts, assigns each a client role with Keycloak's local admin API, obtains actual access tokens using authorization code + PKCE login, checks /me and /ask through FastAPI, and checks injected roles are rejected. It deletes its disposable users. Only the local admin provisioning step uses Keycloak's built-in admin-cli password grant; rag-browser does not support password grants. No Cohere calls, passwords, raw tokens or evidence are printed.
+This integration test creates two randomly named disposable synthetic accounts, assigns each a client role with Keycloak's local admin API, obtains actual access tokens using authorization code + PKCE login, checks /me and /ask through FastAPI, and checks injected roles are rejected. It deletes its disposable users. Only the local admin provisioning step uses Keycloak's built-in admin-cli password grant; rag-browser does not support password grants. No Cohere calls, passwords, raw tokens or evidence are printed. The HTTP smoke client emulates the browser Secure-cookie exception only for the exact HTTP localhost Keycloak origin; the application and identity-provider security settings are unchanged.
 
 A dedicated GitHub Actions workflow runs the offline security suite and local Docker smoke test without access to Cohere or repository API secrets. Existing V2.2 evals remain unchanged and assess retrieval/answer quality separately. To demonstrate end-to-end ACL enforcement on live data, also run the interactive finance/intern question above.
 
