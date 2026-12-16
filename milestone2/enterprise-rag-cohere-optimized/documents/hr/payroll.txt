@@ -1,0 +1,9 @@
+# Payroll Schedule
+## Policy details
+Salary is paid on the last business day of each month.
+## Administration
+Maintained by hr.
+
+| Status | Owner |
+| --- | --- |
+| Active | hr |

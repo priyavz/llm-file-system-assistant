@@ -1,0 +1,9 @@
+# Vendor Policy
+## Policy details
+Vendor contracts are reviewed by legal counsel.
+## Administration
+Maintained by legal.
+
+| Status | Owner |
+| --- | --- |
+| Active | legal |

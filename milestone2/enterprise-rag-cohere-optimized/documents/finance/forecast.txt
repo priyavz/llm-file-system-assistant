@@ -1,0 +1,9 @@
+# Cash Forecast
+## Policy details
+Projected cash balance is $7.2 million.
+## Administration
+Maintained by finance.
+
+| Status | Owner |
+| --- | --- |
+| Active | finance |

@@ -1,0 +1,9 @@
+# Legal Hold
+## Policy details
+The legal hold case identifier is LH-7291.
+## Administration
+Maintained by legal.
+
+| Status | Owner |
+| --- | --- |
+| Active | legal |

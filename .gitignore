@@ -6,3 +6,19 @@ __pycache__/
 !.env.example
 .DS_Store
 outputs/
+
+# Python and RAG generated files
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+vector_store/
+traces/
+*.checkpoint
+*.checkpoint.tmp
+*.bak
+*.zip
+.DS_Store

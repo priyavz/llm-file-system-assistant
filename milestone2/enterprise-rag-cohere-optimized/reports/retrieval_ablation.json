@@ -1,0 +1,56 @@
+[
+  {
+    "chunking": "fixed",
+    "retrieval": "semantic",
+    "Recall@1": 1.0,
+    "Recall@3": 1.0,
+    "Recall@5": 1.0,
+    "MRR@5": 1.0,
+    "ACL leak rate": 0.0
+  },
+  {
+    "chunking": "fixed",
+    "retrieval": "keyword",
+    "Recall@1": 1.0,
+    "Recall@3": 1.0,
+    "Recall@5": 1.0,
+    "MRR@5": 1.0,
+    "ACL leak rate": 0.0
+  },
+  {
+    "chunking": "fixed",
+    "retrieval": "hybrid",
+    "Recall@1": 1.0,
+    "Recall@3": 1.0,
+    "Recall@5": 1.0,
+    "MRR@5": 1.0,
+    "ACL leak rate": 0.0
+  },
+  {
+    "chunking": "structure",
+    "retrieval": "semantic",
+    "Recall@1": 1.0,
+    "Recall@3": 1.0,
+    "Recall@5": 1.0,
+    "MRR@5": 1.0,
+    "ACL leak rate": 0.0
+  },
+  {
+    "chunking": "structure",
+    "retrieval": "keyword",
+    "Recall@1": 1.0,
+    "Recall@3": 1.0,
+    "Recall@5": 1.0,
+    "MRR@5": 1.0,
+    "ACL leak rate": 0.0
+  },
+  {
+    "chunking": "structure",
+    "retrieval": "hybrid",
+    "Recall@1": 1.0,
+    "Recall@3": 1.0,
+    "Recall@5": 1.0,
+    "MRR@5": 1.0,
+    "ACL leak rate": 0.0
+  }
+]

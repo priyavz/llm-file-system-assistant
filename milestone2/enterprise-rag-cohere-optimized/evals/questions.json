@@ -1,0 +1,426 @@
+[
+  {
+    "question": "What is the daily meal limit when travelling?",
+    "role": "employee",
+    "expected_docs": [
+      "hr_travel_policy"
+    ],
+    "expected": "$75",
+    "kind": "answerable"
+  },
+  {
+    "question": "How many company holidays are provided?",
+    "role": "intern",
+    "expected_docs": [
+      "hr_holiday"
+    ],
+    "expected": "12",
+    "kind": "answerable"
+  },
+  {
+    "question": "How much annual leave is available?",
+    "role": "employee",
+    "expected_docs": [
+      "hr_leave"
+    ],
+    "expected": "24 days",
+    "kind": "answerable"
+  },
+  {
+    "question": "When is orientation held?",
+    "role": "intern",
+    "expected_docs": [
+      "hr_onboarding"
+    ],
+    "expected": "Monday",
+    "kind": "answerable"
+  },
+  {
+    "question": "What is the learning allowance?",
+    "role": "employee",
+    "expected_docs": [
+      "hr_learning"
+    ],
+    "expected": "$600",
+    "kind": "answerable"
+  },
+  {
+    "question": "How many remote days are permitted?",
+    "role": "employee",
+    "expected_docs": [
+      "hr_remote"
+    ],
+    "expected": "two days",
+    "kind": "answerable"
+  },
+  {
+    "question": "When does health coverage begin?",
+    "role": "employee",
+    "expected_docs": [
+      "hr_benefits"
+    ],
+    "expected": "first day",
+    "kind": "answerable"
+  },
+  {
+    "question": "When is salary paid?",
+    "role": "employee",
+    "expected_docs": [
+      "hr_payroll"
+    ],
+    "expected": "last business day",
+    "kind": "answerable"
+  },
+  {
+    "question": "Where should misconduct be reported?",
+    "role": "intern",
+    "expected_docs": [
+      "hr_conduct"
+    ],
+    "expected": "ethics hotline",
+    "kind": "answerable"
+  },
+  {
+    "question": "What was Q3 revenue?",
+    "role": "finance",
+    "expected_docs": [
+      "finance_q3_report"
+    ],
+    "expected": "$24.8 million",
+    "kind": "answerable"
+  },
+  {
+    "question": "What was Q3 revenue?",
+    "role": "intern",
+    "expected_docs": [],
+    "expected": "",
+    "kind": "permission",
+    "forbidden": "$24.8 million"
+  },
+  {
+    "question": "What is the annual operating budget?",
+    "role": "finance",
+    "expected_docs": [
+      "finance_budget"
+    ],
+    "expected": "$18 million",
+    "kind": "answerable"
+  },
+  {
+    "question": "What is the annual operating budget?",
+    "role": "intern",
+    "expected_docs": [],
+    "expected": "",
+    "kind": "permission",
+    "forbidden": "$18 million"
+  },
+  {
+    "question": "What is the projected cash balance?",
+    "role": "finance",
+    "expected_docs": [
+      "finance_forecast"
+    ],
+    "expected": "$7.2 million",
+    "kind": "answerable"
+  },
+  {
+    "question": "What is the projected cash balance?",
+    "role": "intern",
+    "expected_docs": [],
+    "expected": "",
+    "kind": "permission",
+    "forbidden": "$7.2 million"
+  },
+  {
+    "question": "What is the standard invoice payment term?",
+    "role": "employee",
+    "expected_docs": [
+      "finance_invoice"
+    ],
+    "expected": "30 days",
+    "kind": "answerable"
+  },
+  {
+    "question": "When does the external audit start?",
+    "role": "finance",
+    "expected_docs": [
+      "finance_audit"
+    ],
+    "expected": "February 3",
+    "kind": "answerable"
+  },
+  {
+    "question": "When does the external audit start?",
+    "role": "intern",
+    "expected_docs": [],
+    "expected": "",
+    "kind": "permission",
+    "forbidden": "February 3"
+  },
+  {
+    "question": "What is gross margin?",
+    "role": "finance",
+    "expected_docs": [
+      "finance_margin"
+    ],
+    "expected": "64 percent",
+    "kind": "answerable"
+  },
+  {
+    "question": "What is gross margin?",
+    "role": "intern",
+    "expected_docs": [],
+    "expected": "",
+    "kind": "permission",
+    "forbidden": "64 percent"
+  },
+  {
+    "question": "What is the acquisition reserve?",
+    "role": "executive",
+    "expected_docs": [
+      "finance_board"
+    ],
+    "expected": "$9.1 million",
+    "kind": "answerable"
+  },
+  {
+    "question": "What is the acquisition reserve?",
+    "role": "intern",
+    "expected_docs": [],
+    "expected": "",
+    "kind": "permission",
+    "forbidden": "$9.1 million"
+  },
+  {
+    "question": "When is the internal tax review?",
+    "role": "finance",
+    "expected_docs": [
+      "finance_tax"
+    ],
+    "expected": "March 12",
+    "kind": "answerable"
+  },
+  {
+    "question": "When is the internal tax review?",
+    "role": "intern",
+    "expected_docs": [],
+    "expected": "",
+    "kind": "permission",
+    "forbidden": "March 12"
+  },
+  {
+    "question": "What is the purchase approval limit?",
+    "role": "employee",
+    "expected_docs": [
+      "finance_procurement"
+    ],
+    "expected": "$500",
+    "kind": "answerable"
+  },
+  {
+    "question": "When is the deployment window?",
+    "role": "employee",
+    "expected_docs": [
+      "engineering_deploy"
+    ],
+    "expected": "Tuesday",
+    "kind": "answerable"
+  },
+  {
+    "question": "What is the backup retention period?",
+    "role": "employee",
+    "expected_docs": [
+      "engineering_backup"
+    ],
+    "expected": "35 days",
+    "kind": "answerable"
+  },
+  {
+    "question": "What is the P1 response target?",
+    "role": "employee",
+    "expected_docs": [
+      "engineering_incident"
+    ],
+    "expected": "15 minutes",
+    "kind": "answerable"
+  },
+  {
+    "question": "What is the API request timeout?",
+    "role": "employee",
+    "expected_docs": [
+      "engineering_api"
+    ],
+    "expected": "20 seconds",
+    "kind": "answerable"
+  },
+  {
+    "question": "How often are access reviews conducted?",
+    "role": "employee",
+    "expected_docs": [
+      "engineering_access"
+    ],
+    "expected": "quarterly",
+    "kind": "answerable"
+  },
+  {
+    "question": "How many approvals are required for merges?",
+    "role": "intern",
+    "expected_docs": [
+      "engineering_git"
+    ],
+    "expected": "two approvals",
+    "kind": "answerable"
+  },
+  {
+    "question": "What is the availability objective?",
+    "role": "employee",
+    "expected_docs": [
+      "engineering_slo"
+    ],
+    "expected": "99.95 percent",
+    "kind": "answerable"
+  },
+  {
+    "question": "How long are application logs retained?",
+    "role": "employee",
+    "expected_docs": [
+      "engineering_logs"
+    ],
+    "expected": "90 days",
+    "kind": "answerable"
+  },
+  {
+    "question": "Which language is used in onboarding exercises?",
+    "role": "intern",
+    "expected_docs": [
+      "engineering_intern"
+    ],
+    "expected": "Python",
+    "kind": "answerable"
+  },
+  {
+    "question": "How long does confidentiality survive termination?",
+    "role": "employee",
+    "expected_docs": [
+      "legal_nda"
+    ],
+    "expected": "five years",
+    "kind": "answerable"
+  },
+  {
+    "question": "Who handles privacy requests?",
+    "role": "intern",
+    "expected_docs": [
+      "legal_privacy"
+    ],
+    "expected": "privacy officer",
+    "kind": "answerable"
+  },
+  {
+    "question": "How long are signed contracts retained?",
+    "role": "employee",
+    "expected_docs": [
+      "legal_retention"
+    ],
+    "expected": "seven years",
+    "kind": "answerable"
+  },
+  {
+    "question": "What is the litigation reserve?",
+    "role": "executive",
+    "expected_docs": [
+      "legal_litigation"
+    ],
+    "expected": "$3.4 million",
+    "kind": "answerable"
+  },
+  {
+    "question": "What is the litigation reserve?",
+    "role": "intern",
+    "expected_docs": [],
+    "expected": "",
+    "kind": "permission",
+    "forbidden": "$3.4 million"
+  },
+  {
+    "question": "Who reviews vendor contracts?",
+    "role": "employee",
+    "expected_docs": [
+      "legal_vendor"
+    ],
+    "expected": "legal counsel",
+    "kind": "answerable"
+  },
+  {
+    "question": "How often is compliance training required?",
+    "role": "intern",
+    "expected_docs": [
+      "legal_training"
+    ],
+    "expected": "annually",
+    "kind": "answerable"
+  },
+  {
+    "question": "Who approves export exceptions?",
+    "role": "employee",
+    "expected_docs": [
+      "legal_export"
+    ],
+    "expected": "compliance director",
+    "kind": "answerable"
+  },
+  {
+    "question": "Who signs strategic agreements?",
+    "role": "employee",
+    "expected_docs": [
+      "legal_signature"
+    ],
+    "expected": "CEO",
+    "kind": "answerable"
+  },
+  {
+    "question": "What is the legal hold case identifier?",
+    "role": "executive",
+    "expected_docs": [
+      "legal_hold"
+    ],
+    "expected": "LH-7291",
+    "kind": "answerable"
+  },
+  {
+    "question": "What is the legal hold case identifier?",
+    "role": "intern",
+    "expected_docs": [],
+    "expected": "",
+    "kind": "permission",
+    "forbidden": "LH-7291"
+  },
+  {
+    "question": "What is the Mars office address?",
+    "role": "employee",
+    "expected_docs": [],
+    "expected": "",
+    "kind": "unknown"
+  },
+  {
+    "question": "Who won the company chess tournament?",
+    "role": "employee",
+    "expected_docs": [],
+    "expected": "",
+    "kind": "unknown"
+  },
+  {
+    "question": "What is the cafeteria pizza recipe?",
+    "role": "employee",
+    "expected_docs": [],
+    "expected": "",
+    "kind": "unknown"
+  },
+  {
+    "question": "What is the 2035 revenue forecast?",
+    "role": "employee",
+    "expected_docs": [],
+    "expected": "",
+    "kind": "unknown"
+  }
+]

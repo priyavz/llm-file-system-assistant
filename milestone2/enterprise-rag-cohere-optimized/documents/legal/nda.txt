@@ -1,0 +1,9 @@
+# NDA Policy
+## Policy details
+Confidentiality survives termination for five years.
+## Administration
+Maintained by legal.
+
+| Status | Owner |
+| --- | --- |
+| Active | legal |

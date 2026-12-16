@@ -1,0 +1,9 @@
+# Onboarding Guide
+## Policy details
+Orientation is held every Monday.
+## Administration
+Maintained by hr.
+
+| Status | Owner |
+| --- | --- |
+| Active | hr |
