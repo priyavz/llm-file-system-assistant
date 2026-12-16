@@ -1,0 +1,87 @@
+{
+  "realm": "enterprise-rag",
+  "enabled": true,
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "resetPasswordAllowed": false,
+  "rememberMe": false,
+  "accessTokenLifespan": 300,
+  "ssoSessionIdleTimeout": 1800,
+  "ssoSessionMaxLifespan": 3600,
+  "bruteForceProtected": true,
+  "roles": {
+    "client": {
+      "rag-api": [
+        {
+          "name": "intern",
+          "description": "Explicit RAG role: intern"
+        },
+        {
+          "name": "employee",
+          "description": "Explicit RAG role: employee"
+        },
+        {
+          "name": "finance",
+          "description": "Explicit RAG role: finance"
+        },
+        {
+          "name": "executive",
+          "description": "Explicit RAG role: executive"
+        }
+      ]
+    }
+  },
+  "clients": [
+    {
+      "clientId": "rag-api",
+      "name": "RAG resource API",
+      "protocol": "openid-connect",
+      "enabled": true,
+      "bearerOnly": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "publicClient": false,
+      "fullScopeAllowed": false
+    },
+    {
+      "clientId": "rag-browser",
+      "name": "RAG local Swagger login",
+      "protocol": "openid-connect",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "fullScopeAllowed": true,
+      "redirectUris": [
+        "http://localhost:8000/docs/oauth2-redirect"
+      ],
+      "webOrigins": [
+        "http://localhost:8000"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      },
+      "defaultClientScopes": [
+        "profile",
+        "roles"
+      ],
+      "optionalClientScopes": [],
+      "protocolMappers": [
+        {
+          "name": "RAG access-token audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.client.audience": "rag-api",
+            "id.token.claim": "false",
+            "access.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+name: RAG V3.1 security gates
+on:
+  push:
+    branches: [milestone3-authenticated-rag]
+    paths:
+      - 'milestone3/enterprise-rag-auth/**'
+      - '.github/workflows/rag_auth_security.yml'
+  pull_request:
+    paths:
+      - 'milestone3/enterprise-rag-auth/**'
+      - '.github/workflows/rag_auth_security.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  auth-security:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: milestone3/enterprise-rag-auth
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: milestone3/enterprise-rag-auth/requirements-auth.txt
+      - name: Install authentication dependencies
+        run: python -m pip install -r requirements-auth.txt
+      - name: Run RSA, JWT, authorization and API security tests
+        run: python -m unittest discover -s tests -v
+      - name: Start isolated Keycloak and PostgreSQL
+        run: |
+          python scripts/init_secrets.py
+          docker compose up -d
+      - name: Verify real Keycloak PKCE login and role assignment
+        run: python scripts/keycloak_smoke.py
+      - name: Stop disposable test services
+        if: always()
+        run: |
+          if [ -f .env ]; then docker compose down -v; fi
